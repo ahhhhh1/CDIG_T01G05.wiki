@@ -1,5 +1,3 @@
-> 📄 **Relatório Original em PDF:** [Consultar CDIG_week2.pdf no Repositório](../blob/main/CDIG_week2.pdf)
-
 ## 1. Mecanismos do GNU Radio e Localização das Stream Tags
 
 O processamento em tempo real a $f_s = 20\text{ Msps}$ ($T_s = 50\text{ ns}$) no canal 100 (5.5 GHz) com o SDR ADALM-PLUTO baseia-se em três mecanismos da arquitetura GNU Radio:
@@ -45,9 +43,9 @@ O comprimento da janela $N_{win}$ (`window_size`) controla o compromisso entre a
 
 | (a) $N_{win} = 16$ (sub-filtragem) | (b) $N_{win} = 48$ (ótimo, $\approx 5.5\text{ µs}$) | (c) $N_{win} = 128$ (sobre-filtragem) |
 | :---: | :---: | :---: |
-| ![N_win = 16](../blob/main/fig_plateau_win16.png) | ![N_win = 48](../blob/main/fig_plateau_win48.png) | ![N_win = 128](../blob/main/fig_plateau_win128.png) |
+| <img width="320" alt="N_win = 16" src="https://github.com/user-attachments/assets/3e002fba-f665-467e-aadc-64166805f8da" /> | <img width="320" alt="N_win = 48" src="https://github.com/user-attachments/assets/35c66506-abc3-44ee-add5-ff21b56fb0d2" /> | <img width="320" alt="N_win = 128" src="https://github.com/user-attachments/assets/6ffa7fde-ff74-43df-9066-ecd463c7e3d1" /> |
 
-*Figura 1: Evolução temporal do coeficiente de autocorrelação $c[n]$ em função da janela $N_{win}$.*
+**Figura 1:** Evolução temporal do coeficiente de autocorrelação $c[n]$ em função da janela $N_{win}$.
 
 ### 2.3 Calibração do Limiar (`Threshold`)
 Na presença de ruído aditivo branco gaussiano (AWGN) de variância $\sigma_w^2$ e potência de sinal $\sigma_s^2$, o valor esperado do patamar na STS é dado por $\mathbb{E}[c[n]] \approx \frac{\text{SNR}}{\text{SNR}+1}$. A escolha do limiar de decisão (`Threshold`, nominal $\gamma = 0.8$) estabelece o compromisso entre a Probabilidade de Falso Alarme ($P_{fa}$) e a Probabilidade de Deteção ($P_d$):
@@ -56,9 +54,9 @@ Na presença de ruído aditivo branco gaussiano (AWGN) de variância $\sigma_w^2
 
 | (a) `Threshold = 0.30` (dispersão de falsos alarmes) | (b) `Threshold = 0.98` (perda severa de tramas) |
 | :---: | :---: |
-| ![Threshold 0.30](../blob/main/fig_thresh_030.png) | ![Threshold 0.98](../blob/main/fig_thresh_098.png) |
+| <img width="480" alt="Threshold = 0.30" src="https://github.com/user-attachments/assets/3bd06f59-a086-4435-94d4-55b5d0ea39b1" /> | <img width="480" alt="Threshold = 0.98" src="https://github.com/user-attachments/assets/1a420c5a-70aa-476f-b739-85ffdd53dc3f" /> |
 
-*Figura 2: Impacto da calibração do limiar $\gamma$ no compromisso entre $P_{fa}$ e $P_d$.*
+**Figura 2:** Impacto da calibração do limiar $\gamma$ no compromisso entre $P_{fa}$ e $P_d$.
 
 ### 2.4 Análise do Bloco `WiFi Sync Short` e Casos de Falha ("Where it Breaks")
 O bloco `WiFi Sync Short` funciona como uma máquina de estados finita (`SEARCH` $\leftrightarrow$ `COPY`) que atua como válvula seletiva:
@@ -77,8 +75,9 @@ O bloco `WiFi Sync Short` funciona como uma máquina de estados finita (`SEARCH`
 * **Débito Cego de Ruído Pós-Trama:** Após o término de uma trama curta (ex.: *Request to Send* — RTS de 20 Bytes, que dura apenas $\approx 28\text{ µs} \equiv 560$ amostras), a válvula permanece aberta a injetar milhares de amostras de ruído puro nos blocos a jusante até esgotar `MAX_SAMPLES`.
 * **Perda de Tramas Consecutivas Separadas por SIFS:** Na norma IEEE 802.11a, tramas de resposta imediata como *Clear to Send* (CTS) ou *Acknowledgement* (ACK) são transmitidas após um intervalo $\text{SIFS} = 16\text{ µs}$ (320 amostras a 20 Msps). Como a segunda trama chega enquanto o recetor ainda está retido no ciclo de cópia da primeira trama, a trama subsequente é perdida (*missed frame*).
 
-![Demonstração experimental da falha estrutural do WiFi Sync Short](../blob/main/sync_short_break_case.png)
-*Figura 3: Demonstração experimental da falha estrutural do `WiFi Sync Short`: débito cego de amostras de ruído após o fim da trama até `MAX_SAMPLES` e perda de tramas consecutivas separadas por SIFS ($16\text{ µs} \equiv 320\text{ amostras}$).*
+<img width="100%" alt="Demonstração experimental da falha estrutural do WiFi Sync Short" src="https://github.com/user-attachments/assets/eeb55296-86ef-4cb3-8c06-50f15d153e82" />
+
+**Figura 3:** Demonstração experimental da falha estrutural do `WiFi Sync Short`: débito cego de amostras de ruído após o fim da trama até `MAX_SAMPLES` e perda de tramas consecutivas separadas por SIFS ($16\text{ µs} \equiv 320\text{ amostras}$).
 
 ---
 
