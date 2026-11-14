@@ -2,4 +2,4 @@
 * 🏠 **[Home](Home)**
 * 📅 **[Week 1: Parâmetros e PLCP](Week-1)**
 * 📅 **[Week 2: Deteção STS e Sync Short](Week-2)**
-* 📅 [Week 3: Correção de CFO e Sync Long](Week-3)
+* 📅 **[Week 3: Correção de CFO e Sync Long](Week-3)**
