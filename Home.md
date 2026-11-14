@@ -10,6 +10,7 @@
 
 * **[Week 1 — Parâmetros de Projeto IEEE 802.11a e Preâmbulo PLCP](Week-1)**
 * **[Week 2 — Sincronização Temporal e Deteção de Preâmbulo Curto (STS)](Week-2)**
+* **[Week 3 — Correção de Desvio de Frequência (CFO) e Sync Long](Week-3:-Correção-de-CFO-e-Sync-Long)**
 
 ---
 
