@@ -8,14 +8,15 @@
 
 ## Índice de Progresso Semanal
 
-* **[Week 1 — Parâmetros de Projeto IEEE 802.11a e Preâmbulo PLCP](Week-1)**
-* **[Week 2 — Sincronização Temporal e Deteção de Preâmbulo Curto (STS)](Week-2)**
-* **[Week 3 — Correção de Desvio de Frequência (CFO) e Sync Long](Week-3)**
-* **[Week 4 — Alinhamento de Símbolos (Matched Filter), Stream to Vector e FFT](Week-4)**
+- **[Week 1 — Parâmetros de Projeto IEEE 802.11a e Preâmbulo PLCP](Week-1)**
+- **[Week 2 — Sincronização Temporal e Deteção de Preâmbulo Curto (STS)](Week-2)**
+- **[Week 3 — Correção de Desvio de Frequência (CFO) e Sync Long](Week-3)**
+- **[Week 4 — Alinhamento de Símbolos (Matched Filter), Stream to Vector e FFT](Week-4)**
+- **[Week 5 — Correção de Desvio de Fase, Estimação de Canal e Equalização OFDM](Week-5)**
 
 ---
 
 ## Ambiente de Desenvolvimento e Hardware
-* **Hardware SDR:** Analog Devices ADALM-PLUTO (Transceiver AD9363, 325 MHz – 3.8 GHz / mod até 6 GHz)
-* **Framework DSP:** GNU Radio Companion (v3.10) + biblioteca de aceleração SIMD `VOLK`
-* **Módulo Base:** `gr-ieee802-11` (Bastian Bloessl et al.)
+- **Hardware SDR:** Analog Devices ADALM-PLUTO (Transceiver AD9363, 325 MHz – 3.8 GHz / mod até 6 GHz)
+- **Framework DSP:** GNU Radio Companion (v3.10) + biblioteca de aceleração SIMD `VOLK`
+- **Módulo Base:** `gr-ieee802-11` (*branch* `maint-3.10`, Bastian Bloessl et al.)
