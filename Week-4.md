@@ -113,7 +113,7 @@ A Tabela 2 sistematiza as evoluções detetadas no código real face à descriç
 | :--- | :--- | :--- |
 | **Critério de picos** | Seleciona os **3 maiores picos** ($N_p$) e usa diretamente $\max(N_p)$ sem validar a distância entre picos. | Ordena por magnitude (`compare_abs`) e testa os $6$ pares entre os **4 maiores picos** (`i < 3`, `k < 4`), exigindo espaçamento $\Delta = 64$ (retorno imediato) ou tolerância $\pm 1$ ($\Delta \in \{63, 65\}$). |
 | **Informação guardada** | Apenas o módulo da correlação para localização temporal. | Armazena o par complexo `(d_correlation[i], d_offset)`, preservando a informação de fase dos picos. |
-| **Estimação de CFO** | Estima o CFO **apenas** na STS (*coarse CFO*); sem refinamento na LTS. | Acrescenta *fine CFO* a partir dos dois picos complexos da LTS: $\Delta\omega_{\text{fine}} = \frac{1}{\Delta}\arg(c_{\text{first}}\overline{c}_{\text{second}})$, aplicado em `COPY` via $e^{j \cdot \text{d\_offset}\cdot\Delta\omega_{\text{fine}}}$. |
+| **Estimação de CFO** | Estima o CFO **apenas** na STS (*coarse CFO*); sem refinamento na LTS. | Acrescenta *fine CFO* a partir dos dois picos complexos da LTS: $\Delta\omega_{\mathrm{fine}} = \frac{1}{\Delta}\arg(c_{\mathrm{first}}\overline{c_{\mathrm{second}}})$, aplicado em `COPY` via $e^{j \cdot d_{\mathrm{offset}}\cdot\Delta\omega_{\mathrm{fine}}}$. |
 | **Início de saída (Eq. 7)** | Avança $n_p = \max(N_p)+64$, descartando a LTS e emitindo logo o símbolo `SIGNAL`. | Define `d_frame_start = min(i_1, i_2)` e **preserva os 2 símbolos da LTS** ($0 \le \text{rel} < 128$) para estimação de canal a jusante; remove o CP de $16$ amostras apenas para $\text{rel} \ge 128$. |
 | **Alinhamento entre tramas** | Não especificado na formulação base. | O estado `RESET` injeta *zero-padding* até `((d_count + o) % 64) == 0`, preservando o alinhamento vetorial da FFT entre tramas. |
 
@@ -180,13 +180,13 @@ $$
 
 ### 3.2 Espetro OFDM Nominal versus Estado em Repouso
 
-As figuras seguintes confrontam a operação nominal (`window.rectangular(64)`, `Shift: Yes`) durante a receção de tramas reais no Canal 108 ($5{,}54\text{ GHz}$) e em estado de repouso (piso de ruído).
+As figuras seguintes confrontam a operação nominal (`window.rectangular(64)`, `Shift: Yes`) durante a receção de tramas reais no Canal 108 ($5,54\ \mathrm{GHz}$) e em estado de repouso (piso de ruído).
 
 <div align="center">
   <img width="850" alt="Figura 2: Receção nominal ativa no Canal 52" src="https://github.com/user-attachments/assets/a3abfc6b-d044-4752-93fe-8fc6b0e3aeaa" />
 </div>
 
-*Figura 2: Receção nominal ativa no Canal 108 ($5{,}54\text{ GHz}$, `window.rectangular(64)`, `Shift: Yes`): espetro OFDM no `Vector Sink` (topo), rajadas $I/Q$ alinhadas com etiquetas `wifi_start` (meio) e patamares planos da STS em $1{,}0 > 0{,}8$ (base).*
+*Figura 2: Receção nominal ativa no Canal 108 (5,54 GHz, `window.rectangular(64)`, `Shift: Yes`): espetro OFDM no `Vector Sink` (topo), rajadas $I/Q$ alinhadas com etiquetas `wifi_start` (meio) e patamares planos da STS em 1,0 > 0,8 (base).*
 
 <div align="center">
   <img width="850" alt="Figura 3: Estado de repouso na janela da FFT" src="https://github.com/user-attachments/assets/1952ae7b-74a4-4f25-a4f1-d86d72eae4b5" />
