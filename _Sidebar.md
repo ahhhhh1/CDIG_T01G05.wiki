@@ -7,3 +7,4 @@
 - 📅 **[Week 5: Fase e Equalização OFDM](Week-5)**
 - 📅 **[Week 6: Framing e Campo SIGNAL](Week-6)**
 - 📅 **[Week 7: Decode/Parse MAC e Wireshark](Week-7)**
+- 📅 **[Week 8: Viterbi, Socket PDU e Multi-Banda](Week-8)**
