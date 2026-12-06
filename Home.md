@@ -15,6 +15,7 @@
 - **[Week 5 — Correção de Desvio de Fase, Estimação de Canal e Equalização OFDM](Week-5)**
 - **[Week 6 — Enquadramento (*Framing*), Estrutura de Tramas e Descodificação do Campo SIGNAL](Week-6)**
 - **[Week 7 — Descodificação do *Payload*, Validação FCS (CRC-32) e Camada MAC](Week-7)**
+- **[Week 8 — Descodificação Convolucional de Viterbi, *Depuncturing*, Socket PDU e Interoperabilidade Multi-Banda (Relatório Final)](Week-8)**
 ---
 
 ## Ambiente de Desenvolvimento e Hardware
