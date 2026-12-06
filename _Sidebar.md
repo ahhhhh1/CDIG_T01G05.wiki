@@ -6,3 +6,4 @@
 - 📅 **[Week 4: Matched Filter e FFT](Week-4)**
 - 📅 **[Week 5: Fase e Equalização OFDM](Week-5)**
 - 📅 **[Week 6: Framing e Campo SIGNAL](Week-6)**
+- 📅 **[Week 7: Decode/Parse MAC e Wireshark](Week-7)**
