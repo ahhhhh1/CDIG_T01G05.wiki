@@ -14,7 +14,7 @@
 - **[Week 4 — Alinhamento de Símbolos (Matched Filter), Stream to Vector e FFT](Week-4)**
 - **[Week 5 — Correção de Desvio de Fase, Estimação de Canal e Equalização OFDM](Week-5)**
 - **[Week 6 — Enquadramento (*Framing*), Estrutura de Tramas e Descodificação do Campo SIGNAL](Week-6)**
-
+- **[Week 7 — Descodificação do *Payload*, Validação FCS (CRC-32) e Camada MAC](Week-7)**
 ---
 
 ## Ambiente de Desenvolvimento e Hardware
