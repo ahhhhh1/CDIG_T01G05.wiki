@@ -13,7 +13,7 @@
 - **[Week 3 — Correção de Desvio de Frequência (CFO) e Sync Long](Week-3)**
 - **[Week 4 — Alinhamento de Símbolos (Matched Filter), Stream to Vector e FFT](Week-4)**
 - **[Week 5 — Correção de Desvio de Fase, Estimação de Canal e Equalização OFDM](Week-5)**
-- **[Week 6 — Enquadramento (*Framing*), Estrutura de Tramas e Descodificação do Campo `SIGNAL`](Week-6)**
+- **[Week 6 — Enquadramento (*Framing*), Estrutura de Tramas e Descodificação do Campo SIGNAL](Week-6)**
 
 ---
 
